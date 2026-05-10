@@ -47,13 +47,16 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/digital-m
   .then(async () => {
     console.log('Connected to MongoDB');
 
-    // Delete existing admins and create new one from env vars
-    await Admin.deleteMany({});
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@example.com';
-    const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-    const admin = new Admin({ email: adminEmail, password: adminPassword });
-    await admin.save();
-    console.log(`Admin recreated: ${adminEmail}`);
+    // Auto-create admin if none exists
+    const adminCount = await Admin.countDocuments();
+    if (adminCount === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+      const admin = new Admin({
+        email: process.env.ADMIN_EMAIL,
+        password: process.env.ADMIN_PASSWORD
+      });
+      await admin.save();
+      console.log(`Auto-created admin: ${process.env.ADMIN_EMAIL}`);
+    }
 
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => {
