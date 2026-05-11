@@ -15,7 +15,8 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  process.env.FRONTEND_URL // Add this
+  'https://digital-menu-frontend-e3tr.onrender.com',
+  process.env.FRONTEND_URL
 ].filter(Boolean);
 
 app.use(cors({
