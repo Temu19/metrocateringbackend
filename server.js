@@ -16,7 +16,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'https://digital-menu-frontend-e3tr.onrender.com',
-  'https://digital-menu-frontend-sigma.vercel.app',
+  'https://metrocateringmenu.vercel.app',
   process.env.FRONTEND_URL
 ].filter(Boolean);
 
